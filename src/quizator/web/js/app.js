@@ -1,4 +1,4 @@
-import { storageKeys, readProgress, questionsInCategory, questionStats, pendingQuestions, shuffled, answersMatch, labelFormatter } from "./quiz.mjs";
+import { storageKeys, readProgress, questionsInCategory, questionStats, progressDisplay, pendingQuestions, shuffled, answersMatch, labelFormatter } from "./quiz.mjs";
 import { phraseGenerator } from "./phrases.mjs";
 
 const byId = (id) => document.getElementById(id);
@@ -41,9 +41,10 @@ function pool() {
 function updateProgress() {
   const selected = pool();
   const { seen, correct, total } = questionStats(selected, progress);
-  byId("progress-count").textContent = `${seen} / ${total}`;
+  const { count, percent } = progressDisplay({ correct, total });
+  byId("progress-count").textContent = count;
   byId("score").textContent = t("quiz.score", { correct, new: total - seen });
-  byId("progress-bar").style.width = `${total ? 100 * seen / total : 0}%`;
+  byId("progress-bar").style.width = `${percent}%`;
   byId("review").disabled = pendingQuestions(onQuizPage ? selected : quiz.questions, progress, true).length === 0;
 }
 
@@ -63,15 +64,12 @@ function updateHome() {
     const link = document.createElement("a");
     link.className = "category-card";
     link.href = routeFor(false, name);
+    link.setAttribute("aria-label", t("home.category_link", { category: name, ...stats }));
     const title = document.createElement("strong");
     title.textContent = name;
     const count = document.createElement("span");
     count.textContent = t("home.category_score", stats);
-    const arrow = document.createElement("span");
-    arrow.className = "category-arrow";
-    arrow.setAttribute("aria-hidden", "true");
-    arrow.textContent = "→";
-    link.append(title, count, arrow);
+    link.append(title, count);
     return link;
   });
   byId("categories").replaceChildren(...cards);

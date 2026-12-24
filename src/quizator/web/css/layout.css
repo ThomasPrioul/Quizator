@@ -55,7 +55,7 @@
     & small {
       margin-top: 1px;
       color: var(--color-muted);
-      font-size: .73rem;
+      font-size: .875rem;
       font-style: italic;
     }
   }
@@ -63,7 +63,7 @@
   .settings-button {
     min-height: 44px;
     padding: 8px 14px;
-    font-size: .85rem;
+    font-size: 1rem;
   }
 
   .notice {

@@ -41,6 +41,13 @@ export function questionStats(questions, progress) {
   };
 }
 
+export function progressDisplay({ correct, total }) {
+  return {
+    count: `${correct} / ${total}`,
+    percent: total ? 100 * correct / total : 0,
+  };
+}
+
 export function pendingQuestions(questions, progress, review = false) {
   return questions.filter((question) => review
     ? progress[question.id]?.correct === false

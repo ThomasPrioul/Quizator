@@ -6,7 +6,7 @@
     border-radius: 0 var(--radius-box) var(--radius-box) 0;
     color: var(--color-text);
     background: var(--color-feedback-background);
-    font-size: .9rem;
+    font-size: 1rem;
     line-height: 1.45;
 
     &.correct {

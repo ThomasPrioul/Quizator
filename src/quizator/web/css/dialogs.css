@@ -56,14 +56,14 @@
 
   .offline {
     color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: .75rem;
+    font-family: var(--font-body);
+    font-size: .95rem;
   }
 
   .spoilers {
     margin: 0 0 20px;
     color: var(--color-muted);
-    font-size: .82rem;
+    font-size: .95rem;
 
     &:empty { display: none; }
   }
@@ -75,7 +75,7 @@
     gap: 16px;
     padding-top: 16px;
     border-top: 1px solid var(--color-line);
-    font-size: .8rem;
+    font-size: .95rem;
   }
 
   .reset {

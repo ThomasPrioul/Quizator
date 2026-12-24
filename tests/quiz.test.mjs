@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  answersMatch, labelFormatter, pendingQuestions, questionStats, questionsInCategory, readProgress, shuffled, storageKeys,
+  answersMatch, labelFormatter, pendingQuestions, progressDisplay, questionStats, questionsInCategory, readProgress, shuffled, storageKeys,
 } from "../src/quizator/web/js/quiz.mjs";
 
 function storage(initial = {}) {
@@ -56,6 +56,15 @@ test("reports correct and seen totals globally and for exact categories", () => 
   assert.deepEqual(questionStats(questionsInCategory(questions, null), progress), { total: 3, seen: 2, correct: 1 });
   assert.deepEqual(questionStats(questionsInCategory(questions, "Photos de plateau"), progress), { total: 2, seen: 1, correct: 1 });
   assert.deepEqual(questionStats(questionsInCategory(questions, "Photos"), progress), { total: 0, seen: 0, correct: 0 });
+});
+
+test("progress displays successful answers, not merely seen questions", () => {
+  const questions = [{ id: "one" }, { id: "two" }];
+  const wrong = { one: { correct: false, attempts: 1 } };
+  const corrected = { one: { correct: true, attempts: 2 } };
+  assert.deepEqual(progressDisplay(questionStats(questions, wrong)), { count: "0 / 2", percent: 0 });
+  assert.deepEqual(progressDisplay(questionStats(questions, corrected)), { count: "1 / 2", percent: 50 });
+  assert.deepEqual(progressDisplay(questionStats([], {})), { count: "0 / 0", percent: 0 });
 });
 
 test("shuffles a copy with deterministic Fisher–Yates boundaries", () => {
