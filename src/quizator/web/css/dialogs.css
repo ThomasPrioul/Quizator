@@ -60,6 +60,13 @@
     font-size: .95rem;
   }
 
+  .keyboard-setting {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+  }
+
   .spoilers {
     margin: 0 0 20px;
     color: var(--color-muted);

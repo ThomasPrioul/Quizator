@@ -73,7 +73,8 @@
           </div>
           <div class="answer-panel">
             <p id="choice-hint" class="choice-hint" hidden>{{ labels.quiz.choice_hint }}</p>
-            <div id="choices" class="choices"></div>
+            <p id="keyboard-hint" class="choice-hint" hidden></p>
+            <div id="choices" class="choices" role="group" aria-labelledby="question" aria-describedby="keyboard-hint"></div>
             <div id="feedback" class="feedback" hidden></div>
           </div>
           <div class="actions" aria-live="off">
@@ -90,6 +91,7 @@
           <form method="dialog"><button class="dialog-close" aria-label="{{ labels.settings.close }}">×</button></form>
         </div>
         <p id="offline" class="offline">{{ labels.offline.pending }}</p>
+        <label class="keyboard-setting"><input id="keyboard-shortcuts" type="checkbox" checked> {{ labels.settings.keyboard_shortcuts }}</label>
         <button id="review" class="dialog-action button-secondary" type="button" disabled>{{ labels.settings.review }}</button>
         <p class="spoilers">{{ labels.settings.warning }}</p>
         <footer class="footer">

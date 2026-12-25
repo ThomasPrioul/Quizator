@@ -1,5 +1,6 @@
 import { storageKeys, readProgress, questionsInCategory, questionStats, progressDisplay, pendingQuestions, shuffled, answersMatch, labelFormatter } from "./quiz.mjs";
 import { phraseGenerator } from "./phrases.mjs";
+import { setupChoiceKeyboard } from "./choice-keyboard.mjs";
 
 const byId = (id) => document.getElementById(id);
 const config = JSON.parse(byId("quizator-config").textContent);
@@ -10,6 +11,7 @@ const feedbackPhrases = {
   incorrectMultiple: phraseGenerator(config.labels.feedback.incorrect_multiple),
 };
 const STORAGE_KEY = storageKeys(config.id).current;
+const SHORTCUTS_KEY = `${config.id}-quiz-keyboard-shortcuts`;
 let quiz;
 let current;
 let submitted = false;
@@ -33,6 +35,34 @@ try {
   storageAvailable = false;
   warn(t("errors.storage_unreadable"), error);
 }
+
+const shortcuts = byId("keyboard-shortcuts");
+try {
+  const saved = localStorage.getItem(SHORTCUTS_KEY);
+  if (saved !== null && saved !== "true" && saved !== "false") throw new Error("Réglage des raccourcis invalide.");
+  shortcuts.checked = saved !== "false";
+} catch (error) {
+  shortcuts.checked = false;
+  warn(t("errors.keyboard_storage"), error);
+}
+
+function updateKeyboardHint() {
+  byId("keyboard-hint").textContent = t(shortcuts.checked ? "quiz.keyboard_hint" : "quiz.keyboard_hint_no_shortcuts");
+}
+
+shortcuts.addEventListener("change", () => {
+  updateKeyboardHint();
+  try {
+    localStorage.setItem(SHORTCUTS_KEY, String(shortcuts.checked));
+  } catch (error) {
+    warn(t("errors.keyboard_storage"), error);
+  }
+});
+updateKeyboardHint();
+setupChoiceKeyboard(byId("choices"), {
+  shortcutsEnabled: () => shortcuts.checked,
+  questionActive: () => onQuizPage && Boolean(current) && !submitted,
+});
 
 function pool() {
   return questionsInCategory(quiz.questions, category);
@@ -140,6 +170,7 @@ function chooseQuestion() {
   byId("submit").hidden = true;
   byId("submit").disabled = true;
   byId("choice-hint").hidden = true;
+  byId("keyboard-hint").hidden = true;
   byId("skip").hidden = !current;
   byId("image-wrap").hidden = true;
   byId("image-credit").hidden = true;
@@ -157,6 +188,7 @@ function chooseQuestion() {
   byId("question").textContent = current.question;
   const multiple = Array.isArray(current.answer);
   byId("choice-hint").hidden = !multiple;
+  byId("keyboard-hint").hidden = false;
   byId("submit").hidden = !multiple;
   const image = current.image ? quiz.images[current.image] : null;
   if (image) {
@@ -171,6 +203,7 @@ function chooseQuestion() {
     const button = document.createElement("button");
     button.className = "choice";
     button.type = "button";
+    button.tabIndex = index === 0 ? 0 : -1;
     const letter = document.createElement("span");
     letter.className = "choice-letter";
     letter.textContent = String.fromCharCode(65 + index);
@@ -240,7 +273,6 @@ function submitAnswer(selected) {
   }
   const heading = document.createElement("strong");
   heading.textContent = feedbackHeading(correct, answers);
-  heading.tabIndex = -1;
   const detail = document.createElement("p");
   detail.textContent = current.explanation;
   byId("context-label").textContent = current.context ?? "";
@@ -261,10 +293,11 @@ function submitAnswer(selected) {
   byId("skip").hidden = true;
   byId("submit").hidden = true;
   byId("choice-hint").hidden = true;
+  byId("keyboard-hint").hidden = true;
   byId("next").hidden = false;
   progress[current.id] = { correct, attempts: (progress[current.id]?.attempts || 0) + 1 };
   saveProgress();
-  heading.focus();
+  byId("next").focus();
 }
 
 byId("question-image").addEventListener("error", () => {
