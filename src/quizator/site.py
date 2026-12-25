@@ -26,6 +26,10 @@ def load_app_config(theme_dir: Path) -> dict:
         raise ValueError("app.json : icône icon {src, sizes, type} absente")
     if not (theme_dir / icon["src"]).is_file():
         raise ValueError(f"app.json : icône introuvable dans le thème : {icon['src']}")
+    if "brand_logo" in config:
+        logo = config["brand_logo"]
+        if not isinstance(logo, str) or not logo.strip() or not (theme_dir / logo).is_file():
+            raise ValueError(f"app.json : logo brand_logo introuvable ou invalide : {logo}")
     colors = config.get("theme_color")
     if not isinstance(colors, dict) or not all(isinstance(colors.get(key), str) for key in ("light", "dark")):
         raise ValueError("app.json : couleurs theme_color {light, dark} absentes")
@@ -65,11 +69,15 @@ def _page(config: dict, labels: dict) -> str:
     credits = ""
     if config.get("credits"):
         credits = f'<a href="./{html.escape(config["credits"])}">{html.escape(labels["settings"]["credits"])}</a>'
+    brand = html.escape(labels["app"]["brand_name"])
+    if "brand_logo" in config:
+        brand = f'<img class="brand-logo" src="./{html.escape(config["brand_logo"])}" alt="">'
     runtime = json.dumps({"id": config["id"], "lang": config["lang"], "labels": labels}, ensure_ascii=False)
     template = (ENGINE_WEB / "index.html").read_text("utf-8")
     return render_template(template, {"app": config, "labels": labels}, {
         "stylesheets": stylesheets,
         "credits": credits,
+        "brand": brand,
         "config": runtime.replace("<", "\\u003c"),
     })
 

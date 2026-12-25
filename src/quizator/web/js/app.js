@@ -153,6 +153,7 @@ function chooseQuestion() {
     return;
   }
   byId("category").textContent = current.category;
+  byId("context-label").textContent = current.context_before_answer ?? "";
   byId("question").textContent = current.question;
   const multiple = Array.isArray(current.answer);
   byId("choice-hint").hidden = !multiple;

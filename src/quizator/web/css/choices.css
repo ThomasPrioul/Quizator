@@ -1,13 +1,18 @@
 @layer quizator {
   .choices {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 17px;
 
     @media (max-width: 720px) {
+      grid-template-columns: 1fr;
       gap: 15px;
 
       .answered & { display: none; }
+    }
+
+    @media (min-width: 1100px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
@@ -18,6 +23,7 @@
   }
 
   .choice {
+    --button-depth-color: var(--color-choice-shadow);
     display: flex;
     width: 100%;
     min-height: clamp(48px, 9vh, 80px);
@@ -35,11 +41,13 @@
     transition: border-color .15s, background .15s;
 
     &:hover:not(:disabled), &:focus-visible {
+      --button-depth-color: var(--color-accent);
       border-color: var(--color-accent);
       background: var(--color-choice-hover);
     }
 
     &[aria-pressed="true"]:not(:disabled) {
+      --button-depth-color: var(--color-secondary);
       border-color: var(--color-secondary);
       background: var(--color-choice-selected);
 
@@ -51,9 +59,8 @@
     }
 
     &:disabled { opacity: 1; }
-    &:active:not(:disabled) { transform: translateY(2px); }
-
     &.correct {
+      --button-depth-color: var(--color-success);
       border-color: var(--color-success);
       background: var(--color-success-background);
 
@@ -61,6 +68,7 @@
     }
 
     &.incorrect {
+      --button-depth-color: var(--color-error);
       border-color: var(--color-error);
       background: var(--color-error-background);
 

@@ -48,6 +48,7 @@ Ses fichiers peuvent donc compléter ou remplacer ceux du moteur, par exemple `c
 - `id` : identifiant en minuscules, chiffres et tirets. Il préfixe les clés `localStorage` (`<id>-quiz-progression-v2`) et le cache du service worker.
 - `lang` : langue de la page et nom du fichier de libellés par défaut.
 - `icon` : icône du manifeste et du logo, relative au thème.
+- `brand_logo` : facultatif, chemin d'une image relative au thème qui remplace le libellé `app.brand_name` dans l'en-tête.
 - `theme_color` : couleur de la barre du navigateur en mode clair et sombre.
 - `stylesheets` : feuilles de style du thème, chargées après celles du moteur.
 - `binary_choices` : facultatif, les deux seules valeurs autorisées pour une question à deux choix.
@@ -63,7 +64,7 @@ Le manifeste web est généré à partir de `app.title`, `app.short_name`, `app.
 
 Les libellés sont rendus au build.
 Dans `index.html`, `{{ labels.section.cle }}` est remplacé par la valeur échappée en HTML et `{{ app.cle }}` lit `app.json`.
-Les marqueurs `<!-- quizator:stylesheets -->`, `<!-- quizator:credits -->` et `<!-- quizator:config -->` reçoivent du HTML brut.
+Les marqueurs `<!-- quizator:stylesheets -->`, `<!-- quizator:credits -->`, `<!-- quizator:brand -->` et `<!-- quizator:config -->` reçoivent du HTML brut.
 Le marqueur `config` contient le JSON `{id, lang, labels}`, lu par `app.js` dans `<script id="quizator-config">`.
 
 Dans le JavaScript, `labelFormatter(labels)` renvoie `t("section.cle", valeurs)`, qui remplace les variables `{nom}` et lève une erreur si la clé n'existe pas.
@@ -105,7 +106,8 @@ Les préfixes `feedback.correct_prefix` et `feedback.incorrect_prefix` sont ajou
 - `category` forme les thèmes de l'accueil, triés selon `lang`.
 - `choices` contient deux ou quatre valeurs distinctes. Avec deux choix, `binary_choices` s'applique s'il est défini.
 - `answer` est une chaîne ou une liste d'au moins deux choix. Une liste active la sélection multiple.
-- `level`, `context`, `image` et `sources` sont facultatifs. `context` s'affiche après la réponse pour ne pas la dévoiler.
+- `level`, `context`, `context_before_answer`, `image` et `sources` sont facultatifs.
+- `context` s'affiche après la réponse et `context_before_answer` avant la réponse, dans le même emplacement.
 - `image` est une clé du dictionnaire de crédits.
 - Les sources apparaissent dans une fenêtre, avec un lien externe (`url`) et un document hors ligne (`document`) facultatifs.
 - Les autres champs sont conservés dans `data.json` sans être lus par l'interface.

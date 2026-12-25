@@ -1,5 +1,6 @@
 @layer quizator {
   .button-primary {
+    --button-depth-color: var(--color-accent-shadow);
     border: 1px solid var(--color-accent);
     border-bottom: 2px solid var(--color-accent-shadow);
     border-radius: var(--radius-control);
@@ -11,11 +12,12 @@
   }
 
   .button-secondary {
+    --button-depth-color: var(--color-secondary);
     border: 1px solid var(--color-secondary);
     border-bottom-width: 2px;
     border-radius: var(--radius-control);
     color: var(--color-secondary);
-    background: var(--color-surface);
+    background: var(--color-button-background);
     font-weight: 700;
 
     &:hover:not(:disabled) {
@@ -24,7 +26,12 @@
     }
   }
 
-  .button-primary, .button-secondary {
-    &:active:not(:disabled) { transform: translateY(2px); }
+  .button-primary, .button-secondary, .choice, .category-card {
+    box-shadow: 0 3px 0 var(--button-depth-color);
+
+    &:active:not(:disabled) {
+      box-shadow: none;
+      transform: translateY(3px);
+    }
   }
 }

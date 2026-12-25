@@ -20,7 +20,7 @@ def validate_questions(questions: list[dict], binary_choices: Sequence[str] | No
         for key in ("category", "question", "explanation"):
             if not _text(question.get(key)):
                 raise ValueError(f"{label} : texte {key} manquant")
-        for key in ("level", "context", "image"):
+        for key in ("level", "context", "context_before_answer", "image"):
             if key in question and not _text(question[key]):
                 raise ValueError(f"{label} : texte {key} invalide")
         choices = question.get("choices")

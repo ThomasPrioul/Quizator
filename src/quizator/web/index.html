@@ -26,7 +26,7 @@
       <header class="topbar">
         <a class="brand" href="#accueil" aria-label="{{ labels.app.brand_home }}">
           <img src="./{{ app.icon.src }}" alt="" width="42" height="42">
-          <span><strong>{{ labels.app.brand_name }}</strong><small>{{ labels.app.brand_tagline }}</small></span>
+          <span><strong><!-- quizator:brand --></strong><small>{{ labels.app.brand_tagline }}</small></span>
         </a>
         <button id="settings-open" class="settings-button button-secondary" type="button" aria-haspopup="dialog">{{ labels.settings.open }}</button>
       </header>
@@ -34,19 +34,19 @@
       <p id="notice" class="notice" role="alert" hidden></p>
       <section id="home" class="home" aria-labelledby="home-title">
         <p class="eyebrow">{{ labels.home.eyebrow }}</p>
-        <h1 id="home-title" tabindex="-1">{{ labels.home.title }}</h1>
-        <p class="home-intro">{{ labels.home.intro }}</p>
-        <div class="overall">
-          <div>
-            <span class="overall-label">{{ labels.home.overall_label }}</span>
-            <strong id="overall-score">{{ labels.home.loading }}</strong>
+        <div class="home-summary">
+          <h1 id="home-title" tabindex="-1">{{ labels.home.title }}</h1>
+          <div class="overall">
+            <div class="overall-score-line">
+              <span class="overall-label">{{ labels.home.overall_label }}</span>
+              <strong id="overall-score">{{ labels.home.loading }}</strong>
+            </div>
             <span id="overall-detail"></span>
           </div>
-          <a id="play-all" class="primary-link button-primary" href="#question/all" hidden>{{ labels.home.play_all }} <span aria-hidden="true">→</span></a>
         </div>
         <div class="home-heading">
           <h2>{{ labels.home.themes_title }}</h2>
-          <span>{{ labels.home.themes_hint }}</span>
+          <a id="play-all" class="primary-link button-primary" href="#question/all" hidden>{{ labels.home.play_all }}</a>
         </div>
         <div id="categories" class="category-grid"></div>
       </section>
@@ -79,7 +79,7 @@
           <div class="actions" aria-live="off">
             <button id="skip" class="skip button-secondary" type="button" disabled><span>{{ labels.quiz.skip }}<span class="skip-detail">{{ labels.quiz.skip_detail }}</span></span></button>
             <button id="submit" class="next button-primary" type="button" hidden disabled>{{ labels.quiz.submit }}</button>
-            <button id="next" class="next button-primary" type="button" hidden>{{ labels.quiz.next }} <span aria-hidden="true">→</span></button>
+            <button id="next" class="next button-primary" type="button" hidden>{{ labels.quiz.next }}</button>
           </div>
         </article>
       </section>

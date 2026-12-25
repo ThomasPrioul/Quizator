@@ -23,7 +23,9 @@ class SiteTests(unittest.TestCase):
             "theme_color": {"light": "#ffffff", "dark": "#000000"}, "stylesheets": ["css/theme.css"],
             "binary_choices": ["Oui", "Non"],
         }), "utf-8")
-        (self.theme / "labels.json").write_text(json.dumps({"app": {"title": "Démo <quiz>", "short_name": "Démo"}}), "utf-8")
+        (self.theme / "labels.json").write_text(json.dumps({
+            "app": {"title": "Démo <quiz>", "short_name": "Démo", "brand_name": "Démo <quiz>"},
+        }), "utf-8")
 
     def tearDown(self):
         self.temporary.cleanup()
@@ -35,6 +37,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual((data["schema"], data["questions"], data["extra"]), (2, [QUESTION], 1))
         page = (self.output / "index.html").read_text("utf-8")
         self.assertIn("<title>Démo &lt;quiz&gt;</title>", page)
+        self.assertIn("<strong>Démo &lt;quiz&gt;</strong>", page)
         self.assertIn('<link rel="stylesheet" href="./css/theme.css">', page)
         self.assertNotIn("{{", page)
         config = page.split('<script id="quizator-config" type="application/json">')[1].split("</script>")[0]
@@ -50,10 +53,54 @@ class SiteTests(unittest.TestCase):
         self.assertIn("./notes/a.md", worker)
         self.assertNotIn("__", worker)
 
+    def test_builds_with_a_brand_logo(self):
+        logo = "logo & titre.svg"
+        (self.theme / logo).write_text("<svg></svg>", "utf-8")
+        config_path = self.theme / "app.json"
+        config = json.loads(config_path.read_text("utf-8"))
+        config["brand_logo"] = logo
+        config_path.write_text(json.dumps(config), "utf-8")
+
+        build_site(self.theme, self.output, [QUESTION], {}, self.media)
+
+        page = (self.output / "index.html").read_text("utf-8")
+        self.assertIn('<strong><img class="brand-logo" src="./logo &amp; titre.svg" alt=""></strong>', page)
+        self.assertIn('aria-label="Accueil du quiz"', page)
+        self.assertTrue((self.output / logo).is_file())
+        self.assertIn(logo, (self.output / "service-worker.js").read_text("utf-8"))
+
+    def test_home_places_play_all_next_to_themes_without_redundant_text(self):
+        build_site(self.theme, self.output, [QUESTION], {}, self.media)
+
+        page = (self.output / "index.html").read_text("utf-8")
+        heading = page.split('<div class="home-heading">', 1)[1].split("</div>", 1)[0]
+        summary = page.split('<div class="home-summary">', 1)[1].split("</div>", 1)[0]
+        overall = page.split('<div class="overall">', 1)[1].split('<div class="home-heading">', 1)[0]
+        score_line = overall.split('<div class="overall-score-line">', 1)[1].split("</div>", 1)[0]
+        self.assertIn('id="play-all"', heading)
+        self.assertIn("<h2>Choisir un thème</h2>", heading)
+        self.assertNotIn("Questions réussies / total", heading)
+        self.assertNotIn('class="home-intro"', page)
+        self.assertIn('id="home-title"', summary)
+        self.assertIn('<div class="overall">', summary)
+        self.assertIn('class="overall-label"', score_line)
+        self.assertIn('id="overall-score"', score_line)
+        self.assertIn('id="overall-detail"', overall)
+
+    def test_rejects_invalid_brand_logos(self):
+        config_path = self.theme / "app.json"
+        config = json.loads(config_path.read_text("utf-8"))
+        for logo in ("", "absent.svg", None, 42):
+            with self.subTest(logo=logo):
+                config_path.write_text(json.dumps(config | {"brand_logo": logo}), "utf-8")
+                with self.assertRaisesRegex(ValueError, "brand_logo"):
+                    build_site(self.theme, self.output, [QUESTION], {}, self.media)
+
     def test_rejects_questions_breaking_the_theme_contract(self):
         cases = (
             QUESTION | {"choices": ["Vrai", "Faux"], "answer": "Vrai"},
             QUESTION | {"image": "absente"},
+            QUESTION | {"context_before_answer": ""},
             QUESTION | {"sources": [{"title": "Source"}]},
         )
         for question in cases:

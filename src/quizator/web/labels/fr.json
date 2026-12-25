@@ -25,7 +25,7 @@
   },
   "quiz": {
     "page_label": "Questions",
-    "back": "← Tous les thèmes",
+    "back": "Tous les thèmes",
     "all_questions": "Toutes les questions",
     "progress_label": "Progression",
     "progress_title": "Questions réussies",
