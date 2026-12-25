@@ -39,7 +39,7 @@
       background: var(--color-choice-hover);
     }
 
-    &[aria-pressed="true"] {
+    &[aria-pressed="true"]:not(:disabled) {
       border-color: var(--color-secondary);
       background: var(--color-choice-selected);
 
