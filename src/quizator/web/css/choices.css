@@ -66,6 +66,14 @@
     }
 
     &:disabled { opacity: 1; }
+
+    &:disabled:not(.correct):not(.incorrect) {
+      --button-depth-color: var(--color-choice-shadow);
+      border-color: var(--color-choice-border);
+      border-bottom-color: var(--color-choice-shadow);
+      background: var(--color-choice-background);
+    }
+
     &.correct {
       --button-depth-color: var(--color-success);
       border-color: var(--color-success);
