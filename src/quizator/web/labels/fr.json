@@ -33,8 +33,6 @@
     "loading_category": "Chargement…",
     "loading_question": "Chargement des questions…",
     "choice_hint": "Sélectionnez toutes les bonnes réponses, puis validez.",
-    "keyboard_hint": "Au clavier : utilisez les flèches puis Espace ou Entrée, ou appuyez sur la lettre d'une réponse.",
-    "keyboard_hint_no_shortcuts": "Au clavier : utilisez les flèches puis Espace ou Entrée.",
     "skip": "Passer",
     "skip_detail": " cette question",
     "submit": "Valider",

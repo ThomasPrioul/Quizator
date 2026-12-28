@@ -46,19 +46,13 @@ try {
   warn(t("errors.keyboard_storage"), error);
 }
 
-function updateKeyboardHint() {
-  byId("keyboard-hint").textContent = t(shortcuts.checked ? "quiz.keyboard_hint" : "quiz.keyboard_hint_no_shortcuts");
-}
-
 shortcuts.addEventListener("change", () => {
-  updateKeyboardHint();
   try {
     localStorage.setItem(SHORTCUTS_KEY, String(shortcuts.checked));
   } catch (error) {
     warn(t("errors.keyboard_storage"), error);
   }
 });
-updateKeyboardHint();
 setupChoiceKeyboard(byId("choices"), {
   shortcutsEnabled: () => shortcuts.checked,
   questionActive: () => onQuizPage && Boolean(current) && !submitted,
@@ -170,7 +164,6 @@ function chooseQuestion() {
   byId("submit").hidden = true;
   byId("submit").disabled = true;
   byId("choice-hint").hidden = true;
-  byId("keyboard-hint").hidden = true;
   byId("skip").hidden = !current;
   byId("image-wrap").hidden = true;
   byId("image-credit").hidden = true;
@@ -188,7 +181,6 @@ function chooseQuestion() {
   byId("question").textContent = current.question;
   const multiple = Array.isArray(current.answer);
   byId("choice-hint").hidden = !multiple;
-  byId("keyboard-hint").hidden = false;
   byId("submit").hidden = !multiple;
   const image = current.image ? quiz.images[current.image] : null;
   if (image) {
@@ -293,7 +285,6 @@ function submitAnswer(selected) {
   byId("skip").hidden = true;
   byId("submit").hidden = true;
   byId("choice-hint").hidden = true;
-  byId("keyboard-hint").hidden = true;
   byId("next").hidden = false;
   progress[current.id] = { correct, attempts: (progress[current.id]?.attempts || 0) + 1 };
   saveProgress();
