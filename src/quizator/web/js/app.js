@@ -246,7 +246,7 @@ function sourceSection(source) {
     links.push(localLink);
   }
   const paragraph = document.createElement("p");
-  links.forEach((link, index) => paragraph.append(...(index ? [" · ", link] : [link])));
+  links.forEach((link, index) => paragraph.append(...(index ? [" - ", link] : [link])));
   section.append(title, quote, paragraph);
   return section;
 }

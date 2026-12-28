@@ -18,7 +18,7 @@
     "themes_title": "Choisir un thème",
     "themes_hint": "Questions réussies / total",
     "overall_score": "{correct} / {total}",
-    "overall_detail": "Vues : {seen} · À découvrir : {new}",
+    "overall_detail": "Vues : {seen} - À découvrir : {new}",
     "category_score": "{correct} / {total}",
     "category_link": "{category} — questions réussies : {correct} / {total}",
     "load_failed": "Le quiz n'a pas pu être chargé."
@@ -42,7 +42,7 @@
     "category_done_title": "Thème terminé",
     "category_done": "Toutes les questions de ce thème ont été vues. Révisez vos erreurs ou choisissez un autre thème.",
     "image_alt": "Image associée à la question.",
-    "image_credit": "{author} · {license} · Source et licence",
+    "image_credit": "{author} - {license} - Source et licence",
     "image_error": "Image indisponible. Passez cette question sans l'enregistrer."
   },
   "feedback": {

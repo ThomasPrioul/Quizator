@@ -94,7 +94,7 @@ Les préfixes `feedback.correct_prefix` et `feedback.incorrect_prefix` sont ajou
   "answer": "Jack Cassidy",
   "explanation": "Jack Cassidy interprète Ken Franklin.",
   "level": "Enquête",
-  "context": "S01E01 · Le livre témoin",
+  "context": "S01E01 - Le livre témoin",
   "image": "scene-01",
   "sources": [
     {"title": "Le livre témoin", "excerpt": "Jack Cassidy (Ken Franklin)", "url": "https://…", "document": "fiches/03.md"}
