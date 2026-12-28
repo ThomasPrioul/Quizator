@@ -23,34 +23,41 @@
   }
 
   .choice {
-    --button-depth-color: var(--color-choice-shadow);
+    --button-depth-color: color-mix(in srgb, var(--color-choice-shadow) 50%, var(--choice-color));
     display: flex;
     width: 100%;
     min-height: clamp(48px, 9vh, 80px);
     align-items: center;
     gap: 12px;
     padding: 10px 12px;
-    border: 2px solid var(--color-choice-border);
-    border-bottom: 2px solid var(--color-choice-shadow);
+    border: 2px solid color-mix(in srgb, var(--color-choice-border) 50%, var(--choice-color));
+    border-bottom: 2px solid var(--button-depth-color);
     border-radius: var(--radius-control);
     color: var(--color-text);
-    background: var(--color-choice-background);
+    background: color-mix(in srgb, var(--color-choice-background) 76%, var(--choice-color));
     text-align: left;
     line-height: 1.3;
     overflow-wrap: anywhere;
     transition: border-color .15s, background .15s;
 
+    &:nth-child(4n + 1) { --choice-color: #ef5350; }
+    &:nth-child(4n + 2) { --choice-color: #ffa726; }
+    &:nth-child(4n + 3) { --choice-color: #42a5f5; }
+    &:nth-child(4n + 4) { --choice-color: #ab47bc; }
+
     &:hover:not(:disabled), &:focus-visible {
-      --button-depth-color: var(--color-accent);
-      border-color: var(--color-accent);
-      background: var(--color-choice-hover);
+      --button-depth-color: color-mix(in srgb, var(--color-choice-shadow) 35%, var(--choice-color));
+      border-color: color-mix(in srgb, var(--color-choice-border) 35%, var(--choice-color));
+      background: color-mix(in srgb, var(--color-choice-background) 70%, var(--choice-color));
+    }
+
+    &:active:not(:disabled), &[aria-pressed="true"]:not(:disabled) {
+      --button-depth-color: color-mix(in srgb, var(--color-choice-shadow) 25%, var(--choice-color));
+      border-color: color-mix(in srgb, var(--color-choice-border) 25%, var(--choice-color));
+      background: color-mix(in srgb, var(--color-choice-background) 64%, var(--choice-color));
     }
 
     &[aria-pressed="true"]:not(:disabled) {
-      --button-depth-color: var(--color-secondary);
-      border-color: var(--color-secondary);
-      background: var(--color-choice-selected);
-
       & .choice-letter {
         border-color: var(--color-secondary);
         background: var(--color-secondary);
@@ -89,7 +96,7 @@
     place-items: center;
     border: 1px solid var(--color-choice-letter-border);
     border-radius: var(--radius-small);
-    color: var(--color-secondary);
+    color: var(--color-text);
     font-family: var(--font-mono);
     font-size: .75rem;
     font-weight: 700;
